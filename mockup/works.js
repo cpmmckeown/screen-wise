@@ -95,7 +95,20 @@ window.SCREEN_WISE_WORKS = [
       "The aim of this dissertation is to examine how contemporary body horror films (2020–2025) mobilise the novum through visual metaphor in order to construct a female gaze that exposes and resists structures of women’s oppression. The methodology combines film and cultural theory, drawing on the works of de Beauvoir, Metz, Williams, Suvin, hooks, and Soloway, applied through video editing to a cross-cultural corpus of five films: <em>Bad Hair</em> (2020), <em>Huesera: The Bone Woman</em> (2022), <em>Tiger Stripes</em> (2023), <em>The Substance</em> (2024) and <em>Companion</em> (2025).",
       "Shortlisted for the Dee Amy-Chinn Prize and winner of the Best Dissertation award, 2026."
     ],
-    keywords: ["Body horror", "Female gaze", "Novum", "Feminist film theory", "Videographic research"]
+    keywords: ["Body horror", "Female gaze", "Novum", "Feminist film theory", "Videographic research"],
+    reflection: {
+      heading: "Student testimonial",
+      intro: "After graduating, Anfisa wrote to the Film &amp; Media staff about making the film:",
+      quote: "My dissertation was shortlisted for the Dee Amy-Chinn Prize and won the Best Dissertation award, and I genuinely believe that it happened only because of your guidance, feedback, and the way you encouraged me to approach the research. Your support made a huge difference to my academic journey. Thank you for inspiring me through all the fascinating modules you taught. After taking your Film Philosophy module, I really found myself diving much deeper into film theory, and it completely changed the way I think about cinema. It has genuinely shaped my interests."
+    },
+    feedback: [
+      ["Introduction", "This is a very strong and engaging introduction that immediately draws the viewer in. The use of videographic techniques (like replaying and reworking a key scene) works really well to set up your core ideas around femininity, violence, and the gaze. The combination of film material and critical references creates a layered and thoughtful opening that feels both creative and academically grounded. You also do a great job of clearly outlining the structure of your project and the five films you\u2019ll be analysing. The central idea of women as \u201cother\u201d is communicated clearly and provides a strong thread running through the work. Overall, this is a well-structured and original introduction that sets up the project effectively."],
+      ["Literature review", "This is an excellent literature review that shows a deep and confident engagement with key theories and debates. You clearly understand the material and are able to explain and use it in a way that supports your argument throughout the project. The use of references is consistent and helps to support and strengthen your arguments throughout. This section weaves these ideas together in a really productive manner, demonstrating your ability to build a strong conceptual framework that underpins the video essay. The connections between concepts feel purposeful and well thought through, helping to create a clear and compelling narrative. Overall, this is a very strong and well-executed section."],
+      ["Methodology", "Your use of the video essay format is a real strength of this project. It\u2019s clear that you\u2019ve thought carefully about how form and content work together, and the result is a cohesive and high-quality piece. The way you combine theory, film analysis, and visual storytelling shows a strong understanding of videographic research methods. There\u2019s also a clear sense of \u201cmaterial thinking\u201d here\u2014your ideas are not just explained but explored through the audiovisual form itself. Overall, this is a very strong methodological approach that adds real depth to your work."],
+      ["Findings", "The analysis across your five chosen films is consistently strong, thoughtful, and engaging. You\u2019ve selected a really effective range of texts, and you handle them with both depth and balance. Each film contributes something meaningful to your overall argument about body horror, femininity, and resistance. Each case study is handled with care and insight. For example, your reading of <em>Bad Hair</em> as engaging with racism, beauty standards, and bodily control is particularly strong, while your discussion of <em>Huesera</em> brings out complex ideas around reproduction, identity, and social norms. The way <em>Tiger Stripes</em> and <em>The Substance</em> act as bookends is also very effective, especially in how they explore different cultural contexts of womanhood, the body, and the gaze. <em>The Companion</em> adds another interesting dimension by framing the female body as commodified and denied subjectivity.</p><p>There are some areas where the analysis could go even further; for instance, engaging more with embodied or phenomenological approaches (such as the work of Vivian Sobchack or Jennifer Barker) could deepen the discussion of physical and sensory experience. Similarly, the brief shift toward dream theory in the conclusion feels slightly less grounded compared to the rest of the work. However, these are relatively minor points within what is overall a very strong and insightful analysis. Well done!"],
+      ["Conclusion", "The conclusion is strong and brings the project together in a clear and thoughtful way. Returning to the opening ideas helps give the work a sense of cohesion, and you show a good understanding of what your findings mean in a broader context. There\u2019s a reflective quality here that works well, especially in how you think about what these films do and how they operate within the world."],
+      ["Reference list", "Your reference list shows strong engagement with a wide range of relevant sources, reflecting both the breadth and depth of your research. The formatting is appropriate and consistent. There is perhaps room to include more phenomenological perspectives to further support some of your analytical directions, but overall the range and quality of sources used is very good."]
+    ]
   },
   {
     id: "spinning-the-web",
@@ -168,6 +181,35 @@ window.SCREEN_WISE_WORKS = [
     video: { kind: "panopto", src: "https://stirling.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=bf2b3a03-c076-4027-be4a-afa50108bd33&autoplay=false&offerviewer=true&showtitle=false&showbrand=false&captions=false&interactivity=all" },
     abstract: ["A short-form coursework video essay (5–7 minutes) from the Global Film Philosophy module, 2022/23."],
     keywords: ["Film-Philosophy", "Memory", "Christopher Nolan"]
+  },
+  {
+    id: "jurassic-park-film-philosophy",
+    title: "Evolution of Film Philosophy: <em>Jurassic Park</em>",
+    makers: [{ name: "Year 3 student" }],
+    year: 2022,
+    strand: "students",
+    form: "Video essay",
+    level: "Year 3 \u00b7 SCQF 9",
+    video: { kind: "panopto", src: "https://stirling.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=65b88514-47d0-4e1d-a303-adf9014bdcc3&autoplay=false&offerviewer=true&showtitle=false&showbrand=false&captions=false&interactivity=all" },
+    abstract: ["A short-form coursework video essay (5\u20137 minutes) from the Global Film Philosophy module, 2021/22."],
+    keywords: ["Film-Philosophy", "Evolution", "Steven Spielberg"]
+  },
+  {
+    id: "children-of-men-film-philosophy",
+    title: "Film Philosophy in <em>Children of Men</em>",
+    makers: [{ name: "Year 3 student" }],
+    year: 2021,
+    strand: "students",
+    form: "Video essay",
+    level: "Year 3 \u00b7 SCQF 9",
+    video: { kind: "panopto", src: "https://stirling.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=b4c8522c-cc25-4ae9-a9a8-ad9a012111a0&autoplay=false&offerviewer=true&showtitle=false&showbrand=false&captions=false&interactivity=all" },
+    abstract: ["A past coursework example from the Global Film Philosophy module (FMSU9GP), 2020/21."],
+    keywords: ["Film-Philosophy", "Alfonso Cuar\u00f3n", "Dystopia"],
+    reflection: {
+      heading: "How it was made",
+      intro: "After marking, the essayist was asked about their production process, and how it compared to writing an essay:",
+      quote: "I must admit that for me, the video-essay probably took me longer to complete [than] the writing [of an essay]! See, the script/written transcript took me 3 days to complete with research included. The voiceover took me a day, with a lot of outtakes! I had to re-record several times and take myself off and come back throughout. Sourcing all clips took me an evening, roughly, and editing took me a couple of days on and off. All in all I would say to leave just over a week for the entire process. The most consuming part would be finding clips to use within your video essay and not repeating scenes!"
+    }
   },
   {
     id: "mark-cousins-40-years",

@@ -1,4 +1,4 @@
-/* Screen-Wise mock-up: builds the home grid and the work page from works.js. */
+/* Screen-Wise mock-up: shared header/footer, and pages built from works.js. */
 (function () {
   var WORKS = window.SCREEN_WISE_WORKS || [];
   var STRANDS = { research: "Research", students: "Screen-Wise-Students", friends: "Alumni & friends" };
@@ -8,7 +8,7 @@
   }
   function makersLinked(w) {
     return w.makers.map(function (m) {
-      return m.person ? '<a href="../people.html#' + m.person + '">' + m.name + "</a>" : m.name;
+      return m.person ? '<a href="people.html#' + m.person + '">' + m.name + "</a>" : m.name;
     }).join(", ");
   }
   function plain(html) {
@@ -38,6 +38,46 @@
     }
     return '<a class="tile" href="work.html?id=' + w.id + '">' + frame(w, true) +
       '<p class="meta">' + metaLine(w) + "</p><h2>" + title + '</h2><p class="by">' + makersText(w) + "</p></a>";
+  }
+
+
+  /* ---------- Shared header and footer ---------- */
+  var NAV = [["Works", "./", "works"], ["People", "people.html", "people"], ["Students", "students.html", "students"],
+             ["Issues", "issues.html", "issues"], ["Events", "events.html", "events"], ["About", "about.html", "about"]];
+  function chrome() {
+    var here = document.body.dataset.nav;
+    var h = document.getElementById("site-header");
+    if (h) {
+      var tagline = document.body.dataset.page === "home"
+        ? '<p class="tagline">Thinking through screens, with screens. Scotland’s first open access journal for videographic criticism.</p>' : "";
+      h.innerHTML = '<div class="mock-banner">Design mock-up for discussion. <a href="../">Back to the current site</a></div>' +
+        '<header class="masthead"><div class="inner"><div><a class="wordmark" href="./" aria-label="Screen-Wise home">Screen<span>-</span>Wise</a>' + tagline + "</div>" +
+        '<nav class="mainnav" aria-label="Main"><ul>' + NAV.map(function (n) {
+          return '<li><a href="' + n[1] + '"' + (n[2] === here ? ' aria-current="page"' : "") + ">" + n[0] + "</a></li>";
+        }).join("") + "</ul></nav></div></header>";
+    }
+    var f = document.getElementById("site-footer");
+    if (f) {
+      f.innerHTML = '<footer class="foot"><div class="inner"><div><span class="wordmark">Screen-Wise</span>' +
+        "<p>School of Communication, University of Stirling</p></div>" +
+        '<div><p>Open access. Peer reviewed.<br><a href="about.html">About the journal</a> &middot; <a href="about.html#contributors">Submit work</a></p></div></div></footer>';
+    }
+  }
+
+  /* Fill any <div data-works="..."> with a grid of matching works.
+     data-works="person:david-fleming", "strand:students" or "level:Year 4" */
+  function fillWorkLists() {
+    document.querySelectorAll("[data-works]").forEach(function (el) {
+      var q = el.dataset.works.split(":"), key = q[0], val = q.slice(1).join(":");
+      var list = WORKS.filter(function (w) {
+        if (key === "person") return w.makers.some(function (m) { return m.person === val; });
+        if (key === "strand") return w.strand === val;
+        if (key === "level") return (w.level || "").indexOf(val) === 0;
+        return false;
+      });
+      el.innerHTML = list.map(function (w) { return tile(w, false); }).join("") ||
+        '<p class="empty">Works coming soon.</p>';
+    });
   }
 
   /* ---------- Home ---------- */
@@ -106,11 +146,14 @@
         '<p class="byline">' + makersLinked(w) + "</p>" +
         '<div class="body"><h2>Abstract</h2>' + w.abstract.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
         (w.keywords ? '<h2>Keywords</h2><ul class="tags">' + w.keywords.map(function (k) { return "<li>" + k + "</li>"; }).join("") + "</ul>" : "") +
+        (w.reflection ? '<h2>' + (w.reflection.heading || "Maker’s reflection") + "</h2><p>" + w.reflection.intro + "</p><blockquote>" + w.reflection.quote + "</blockquote>" : "") +
+        (w.feedback ? "<h2>Select marker’s comments</h2>" + w.feedback.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") : "") +
       '</div><aside class="aside">' +
         "<section><h3>Details</h3><dl>" + details + "</dl></section>" +
         (w.cite ? '<section><h3>Cite this work</h3><div class="citebox" id="cite">' + w.cite + '</div><button class="copy" type="button" id="copycite">Copy citation</button></section>' : "") +
         (w.links ? "<section><h3>Links</h3><ul>" + w.links.map(function (l) { return '<li><a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + " ↗</a></li>"; }).join("") + "</ul></section>" : "") +
         "<section><h3>Made by</h3><p>" + makersLinked(w) + "</p></section>" +
+        (w.strand === "students" ? '<section><h3>Student work</h3><p>Shared with the maker\u2019s permission as part of <a href="students.html">Screen-Wise-Students</a>.</p></section>' : "") +
       "</aside></div>" +
       '<div class="more"><div class="head"><h2>More from Screen-Wise</h2></div><div class="grid">' + more.map(function (x) { return tile(x, false); }).join("") + "</div></div>";
 
@@ -126,6 +169,8 @@
     });
   }
 
+  chrome();
+  fillWorkLists();
   if (document.body.dataset.page === "home") renderHome();
   if (document.body.dataset.page === "work") renderWork();
 })();
