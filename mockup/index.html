@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Screen-Wise (design mock-up)</title>
+  <link rel="stylesheet" href="mockup.css">
+</head>
+<body data-page="home">
+
+<div class="mock-banner">Design mock-up for discussion. <a href="../">Back to the current site</a></div>
+
+<header class="masthead">
+  <div class="inner">
+    <div>
+      <a class="wordmark" href="./">Screen<span>-</span>Wise</a>
+      <p class="tagline">Thinking through screens, with screens. Scotland's first open access journal for videographic criticism.</p>
+    </div>
+    <nav class="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="./" aria-current="page">Works</a></li>
+        <li><a href="../people.html">People</a></li>
+        <li><a href="#students">Students</a></li>
+        <li><a href="../index.html#issues">Issues</a></li>
+        <li><a href="../index.html#events">Events</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="filters" role="group" aria-label="Show">
+    <span class="label">Show</span>
+    <button class="chip" type="button" data-strand="all" aria-pressed="true">All works</button>
+    <button class="chip" type="button" data-strand="research" aria-pressed="false">Research</button>
+    <button class="chip" type="button" data-strand="students" aria-pressed="false">Screen-Wise-Students</button>
+    <button class="chip" type="button" data-strand="friends" aria-pressed="false">Alumni &amp; friends</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <div><span class="wordmark">Screen-Wise</span><p>School of Communication, University of Stirling</p></div>
+    <div><p>Open access. Peer reviewed.<br><a href="../index.html#about">About the journal</a></p></div>
+  </div>
+</footer>
+
+<script src="works.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
