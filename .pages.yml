@@ -1,0 +1,168 @@
+# Pages CMS settings: the forms David and Conor use at https://app.pagescms.org
+# Each save is a commit to main, and the site updates about a minute later.
+
+media:
+  - name: thumbnails
+    label: Thumbnails
+    input: mockup/thumbs
+    output: /mockup/thumbs
+    categories: [image]
+    rename: safe
+    maxsize: 2MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: works
+    label: Works
+    type: file
+    path: mockup/data/works.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "Put film titles between asterisks to make them italic, e.g. *Danse Macabre*: Of the Dying…"
+      - name: id
+        label: Web address name
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Use lower-case letters, numbers and hyphens only, e.g. danse-macabre
+        description: "A short name for the page's address, e.g. **danse-macabre** gives screen-wise.co.uk/mockup/work.html?id=danse-macabre. Don't change it once a work is published."
+      - name: shortTitle
+        label: Short title (optional)
+        type: string
+        description: Shown on the thumbnail grid when the full title is long. Leave empty to use the full title.
+      - name: makers
+        label: Made by
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: false
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: person
+            label: Links to profile
+            type: select
+            description: Pick a profile to link the name to the People page, or leave empty.
+            options:
+              placeholder: No profile
+              values:
+                - { value: "", label: No profile }
+                - { value: david-fleming, label: David H. Fleming }
+                - { value: darren-elliott-smith, label: Darren Elliott-Smith }
+                - { value: river-seager, label: River Seager }
+      - name: strand
+        label: Section
+        type: select
+        required: true
+        default: research
+        options:
+          values:
+            - { value: research, label: Research }
+            - { value: students, label: Screen-Wise-Students }
+            - { value: friends, label: Alumni & friends }
+      - name: form
+        label: Type of work
+        type: select
+        required: true
+        default: Video essay
+        options:
+          values: [Video essay, Video essay (excerpt), Essay film, Screenwork, Videographic dissertation, Film]
+      - name: level
+        label: Student level (student works only)
+        type: select
+        options:
+          placeholder: Not a student work
+          values:
+            - { value: "", label: Not a student work }
+            - { value: "PG · SCQF 11–12", label: "PG · SCQF 11–12" }
+            - { value: "Year 4 · SCQF 10", label: "Year 4 · SCQF 10" }
+            - { value: "Year 3 · SCQF 9", label: "Year 3 · SCQF 9" }
+            - { value: "Year 2 · SCQF 8", label: "Year 2 · SCQF 8" }
+      - name: year
+        label: Year
+        type: number
+      - name: duration
+        label: Length
+        type: string
+        description: e.g. 19 min
+      - name: video
+        label: Video link
+        type: string
+        description: "Paste the Vimeo link (e.g. https://vimeo.com/1107052508) or the Panopto viewer link. Any other link becomes a 'Watch at the publisher' button."
+      - name: thumb
+        label: Thumbnail
+        type: image
+        options:
+          media: thumbnails
+        description: A still from the film, landscape (16:9) works best. Without one, a coloured title card is shown.
+      - name: venue
+        label: Published in (optional)
+        type: string
+        description: "e.g. *Screenworks* 16:19"
+      - name: abstract
+        label: Abstract
+        type: rich-text
+        options:
+          format: html
+      - name: keywords
+        label: Keywords
+        type: string
+        list: true
+      - name: cite
+        label: Citation (optional)
+        type: text
+        description: Shown with a 'Copy citation' button. Use *asterisks* for italics.
+      - name: links
+        label: Links (optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Link text
+            type: string
+          - name: href
+            label: Web address
+            type: string
+      - name: reflection
+        label: Maker's reflection or testimonial (optional)
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            description: e.g. Student testimonial
+          - name: intro
+            label: Introduction
+            type: string
+          - name: quote
+            label: Quote
+            type: text
+      - name: feedback
+        label: Marker's comments (optional, student works)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{heading}"
+        fields:
+          - name: heading
+            label: Section
+            type: string
+          - name: text
+            label: Comment
+            type: text

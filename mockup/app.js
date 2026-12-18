@@ -1,6 +1,58 @@
-/* Screen-Wise mock-up: shared header/footer, and pages built from works.js. */
+/* Screen-Wise mock-up: shared header/footer, and pages built from data/works.json.
+   data/works.json is edited through Pages CMS (see .pages.yml at the repo root). */
 (function () {
-  var WORKS = window.SCREEN_WISE_WORKS || [];
+  var WORKS = [];
+
+  /* ---------- Turning a form entry into what the pages use ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  // Plain text with *asterisks* for italics (film titles). A lone * (as in trans*) is left alone.
+  function inline(s) {
+    return esc(s).replace(/(^|[\s(\[\u201c"'\u2014\u2013-])\*(\S(?:[^*]*\S)?)\*/g, "$1<em>$2</em>");
+  }
+  function paras(s) {
+    return String(s || "").trim().split(/\n\s*\n/).map(inline).join("</p><p>");
+  }
+  function videoOf(url) {
+    url = String(url || "").trim();
+    if (!url) return { kind: "none" };
+    var m = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/);
+    if (m) {
+      var h = m[2] || (url.match(/[?&]h=([0-9a-f]+)/) || [])[1];
+      return { kind: "vimeo", src: "https://player.vimeo.com/video/" + m[1] + "?dnt=1" + (h ? "&h=" + h : "") };
+    }
+    var p = url.match(/^(https:\/\/[^/]*panopto\.(?:eu|com))\/.*[?&]id=([0-9a-f-]+)/i);
+    if (p) return { kind: "panopto", src: p[1] + "/Panopto/Pages/Embed.aspx?id=" + p[2] + "&autoplay=false&offerviewer=true&showtitle=false&showbrand=false&interactivity=all" };
+    return { kind: "link", src: esc(url) };
+  }
+  function normalise(r) {
+    return {
+      id: String(r.id || "").trim(),
+      title: inline(r.title),
+      shortTitle: r.shortTitle ? inline(r.shortTitle) : "",
+      makers: (r.makers || []).filter(function (m) { return m && m.name; })
+        .map(function (m) { return { name: esc(m.name), person: m.person || "" }; }),
+      year: r.year || "",
+      strand: STRANDS[r.strand] ? r.strand : "research",
+      form: esc(r.form || "Video essay"),
+      level: esc(r.level),
+      venue: inline(r.venue),
+      duration: esc(r.duration),
+      thumb: r.thumb ? esc(r.thumb) : "",
+      video: videoOf(r.video),
+      abstract: r.abstract || "",
+      keywords: (r.keywords || []).filter(Boolean).map(esc),
+      cite: inline(r.cite),
+      links: (r.links || []).filter(function (l) { return l && l.href; })
+        .map(function (l) { return { label: esc(l.label || l.href), href: esc(l.href) }; }),
+      reflection: r.reflection && r.reflection.quote ? {
+        heading: esc(r.reflection.heading), intro: inline(r.reflection.intro), quote: paras(r.reflection.quote)
+      } : null,
+      feedback: (r.feedback || []).filter(function (f) { return f && f.text; })
+        .map(function (f) { return [esc(f.heading), paras(f.text)]; })
+    };
+  }
   var STRANDS = { research: "Research", students: "Screen-Wise-Students", friends: "Alumni & friends" };
 
   function makersText(w) {
@@ -34,7 +86,7 @@
     if (lead) {
       return '<a class="tile lead" href="work.html?id=' + w.id + '">' + frame(w, true) +
         '<div><p class="meta">' + metaLine(w) + "</p><h2>" + title + '</h2><p class="by">' + makersText(w) + "</p>" +
-        '<p class="blurb">' + plain(w.abstract[0]).slice(0, 260).replace(/\s+\S*$/, "") + "&hellip;</p></div></a>";
+        '<p class="blurb">' + plain(w.abstract).slice(0, 260).replace(/\s+\S*$/, "") + "&hellip;</p></div></a>";
     }
     return '<a class="tile" href="work.html?id=' + w.id + '">' + frame(w, true) +
       '<p class="meta">' + metaLine(w) + "</p><h2>" + title + '</h2><p class="by">' + makersText(w) + "</p></a>";
@@ -106,6 +158,9 @@
   /* ---------- Work page ---------- */
   function player(w) {
     var v = w.video;
+    if (v.kind === "none") {
+      return '<div class="titlecard ' + w.strand + '"><span class="k">' + w.form + '</span><span class="t">' + (w.shortTitle || w.title) + "</span></div>";
+    }
     if (v.kind === "vimeo") {
       var face = w.thumb ? '<img src="' + w.thumb + '" alt="">' : '<div class="titlecard ' + w.strand + '"><span class="k">' + w.form + '</span><span class="t">' + (w.shortTitle || w.title) + "</span></div>";
       return '<button class="facade" type="button" data-src="' + v.src + '&autoplay=1" aria-label="Play ' + plain(w.shortTitle || w.title) + '">' +
@@ -144,14 +199,14 @@
         '<p class="kicker"><span class="strand">' + STRANDS[w.strand] + "</span> &middot; " + w.form + (w.year ? " &middot; " + w.year : "") + "</p>" +
         "<h1>" + w.title + "</h1>" +
         '<p class="byline">' + makersLinked(w) + "</p>" +
-        '<div class="body"><h2>Abstract</h2>' + w.abstract.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
-        (w.keywords ? '<h2>Keywords</h2><ul class="tags">' + w.keywords.map(function (k) { return "<li>" + k + "</li>"; }).join("") + "</ul>" : "") +
-        (w.reflection ? '<h2>' + (w.reflection.heading || "Maker’s reflection") + "</h2><p>" + w.reflection.intro + "</p><blockquote>" + w.reflection.quote + "</blockquote>" : "") +
-        (w.feedback ? "<h2>Select marker’s comments</h2>" + w.feedback.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") : "") +
+        (w.abstract ? '<div class="body"><h2>Abstract</h2>' + w.abstract + "</div>" : "") +
+        (w.keywords.length ? '<h2>Keywords</h2><ul class="tags">' + w.keywords.map(function (k) { return "<li>" + k + "</li>"; }).join("") + "</ul>" : "") +
+        (w.reflection ? '<h2>' + (w.reflection.heading || "Maker’s reflection") + "</h2>" + (w.reflection.intro ? "<p>" + w.reflection.intro + "</p>" : "") + "<blockquote><p>" + w.reflection.quote + "</p></blockquote>" : "") +
+        (w.feedback.length ? "<h2>Select marker’s comments</h2>" + w.feedback.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") : "") +
       '</div><aside class="aside">' +
         "<section><h3>Details</h3><dl>" + details + "</dl></section>" +
         (w.cite ? '<section><h3>Cite this work</h3><div class="citebox" id="cite">' + w.cite + '</div><button class="copy" type="button" id="copycite">Copy citation</button></section>' : "") +
-        (w.links ? "<section><h3>Links</h3><ul>" + w.links.map(function (l) { return '<li><a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + " ↗</a></li>"; }).join("") + "</ul></section>" : "") +
+        (w.links.length ? "<section><h3>Links</h3><ul>" + w.links.map(function (l) { return '<li><a href="' + l.href + '" target="_blank" rel="noopener">' + l.label + " ↗</a></li>"; }).join("") + "</ul></section>" : "") +
         "<section><h3>Made by</h3><p>" + makersLinked(w) + "</p></section>" +
         (w.strand === "students" ? '<section><h3>Student work</h3><p>Shared with the maker\u2019s permission as part of <a href="students.html">Screen-Wise-Students</a>.</p></section>' : "") +
       "</aside></div>" +
@@ -170,7 +225,16 @@
   }
 
   chrome();
-  fillWorkLists();
-  if (document.body.dataset.page === "home") renderHome();
-  if (document.body.dataset.page === "work") renderWork();
+  fetch("data/works.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      WORKS = data.map(normalise).filter(function (w) { return w.id && w.title; });
+      fillWorkLists();
+      if (document.body.dataset.page === "home") renderHome();
+      if (document.body.dataset.page === "work") renderWork();
+    })
+    .catch(function () {
+      var m = document.querySelector("main");
+      if (m) m.insertAdjacentHTML("afterbegin", '<p class="empty" style="padding:2rem 1.5rem">The list of works couldn\u2019t be loaded. If you opened this file directly, view it through the website instead.</p>');
+    });
 })();

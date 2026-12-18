@@ -11,3 +11,16 @@ Plain HTML and CSS, no build step:
 - `style.css`: shared styles
 - `images/`: page images
 - `CNAME`: the custom domain. Don't delete it.
+
+## Mock-up and content editing (trial)
+
+`mockup/` is the proposed redesign (not linked from the live site). Its works
+come from `mockup/data/works.json`, which is edited through Pages CMS:
+
+1. Go to https://app.pagescms.org and sign in with GitHub.
+2. Open `cpmmckeown/screen-wise` and choose **Works**.
+3. Add, edit or drag to reorder works. The first work is the home page feature.
+4. **Save** commits straight to `main`; the site updates about a minute later.
+
+The forms are defined in `.pages.yml`. In text fields, put film titles in
+*asterisks* to make them italic.
