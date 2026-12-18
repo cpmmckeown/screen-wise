@@ -88,8 +88,7 @@
     "shortTitle": "*FLOW/JOB*",
     "makers": [
       {
-        "name": "Darren Elliott-Smith",
-        "person": "darren-elliott-smith"
+        "name": "Darren Elliott-Smith"
       }
     ],
     "strand": "research",
@@ -118,8 +117,7 @@
     "id": "anno-trains",
     "makers": [
       {
-        "name": "River Seager",
-        "person": "river-seager"
+        "name": "River Seager"
       }
     ],
     "strand": "research",
@@ -139,8 +137,7 @@
     "id": "queer-wolves",
     "makers": [
       {
-        "name": "Darren Elliott-Smith",
-        "person": "darren-elliott-smith"
+        "name": "Darren Elliott-Smith"
       }
     ],
     "strand": "research",
@@ -163,8 +160,7 @@
     "shortTitle": "Spinning the Web of Trans*-Horror Metaphors in *Cobweb*",
     "makers": [
       {
-        "name": "Darren Elliott-Smith",
-        "person": "darren-elliott-smith"
+        "name": "Darren Elliott-Smith"
       }
     ],
     "strand": "research",
@@ -240,8 +236,7 @@
     "shortTitle": "*Danse Macabre*",
     "makers": [
       {
-        "name": "David H. Fleming",
-        "person": "david-fleming"
+        "name": "David H. Fleming"
       }
     ],
     "strand": "research",
@@ -276,8 +271,7 @@
     "shortTitle": "*Neo-Morph{AI/us}*",
     "makers": [
       {
-        "name": "David H. Fleming",
-        "person": "david-fleming"
+        "name": "David H. Fleming"
       }
     ],
     "strand": "research",
@@ -302,8 +296,7 @@
     "shortTitle": "*Waking/Examined-After/Lives*",
     "makers": [
       {
-        "name": "David H. Fleming",
-        "person": "david-fleming"
+        "name": "David H. Fleming"
       }
     ],
     "strand": "research",
@@ -334,19 +327,5 @@
         "href": "https://www.um.edu.mt/events/filmphilosophyconf2025/"
       }
     ]
-  },
-  {
-    "title": "Test Entry",
-    "id": "test-entry",
-    "shortTitle": "This is a test",
-    "makers": [
-      {
-        "name": "Conor McKeown"
-      }
-    ],
-    "strand": "research",
-    "form": "Video essay",
-    "year": 2026,
-    "abstract": "<p>This is a test entry</p><p></p>"
   }
 ]
