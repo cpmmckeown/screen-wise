@@ -44,7 +44,14 @@
     "name": "Conor McKeown",
     "id": "conor-mckeown",
     "listing": "short",
-    "role": "Researcher & practitioner · profile coming soon"
+    "role": "Lecturer in Digital Media",
+    "photo": "/images/whatsapp-image-2026-12-18-at-21-44-17.jpeg",
+    "interests": [
+      "Game studies",
+      "Film creation",
+      "FMV Games"
+    ],
+    "bio": "<p>Conor McKeown is a lecturer in Digital Media at the Univeristy of Stirling. They have published numerous articles on independent videogames like Disco Elysium, Chants of Sennaar, Braid and Flappy Bird. They are a co-investigator, along with Brad Duthie and Nils Bunnefeld, on the <a href=\"https://ecoknowgames.github.io/\">EcoKnowGames research project</a>.</p><p>Conor is also a passionate filmmaker and with their two-person production team Tonnin Seteli Productions, with Dr Eveliina Kuitunen, they have won many awards for their short films including two 'Best Film' awards for their films 'Aino' and 'Soup' in 2026. Their films are available: <a href=\"https://www.youtube.com/@tonnin-seteli\">here</a></p><p>Conor is currently working on an interactive film platform for use in classrooms called <a href=\"http://Kinoautomat.app\">Kinoautomat.app</a> that enables the rapid production of FMV games, iDocs and more. </p>"
   },
   {
     "name": "Sam Wilson Fletcher",
