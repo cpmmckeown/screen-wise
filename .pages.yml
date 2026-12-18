@@ -19,7 +19,10 @@ content:
     label: Works
     type: file
     path: mockup/data/works.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{strand} · {title}"
     fields:
       - name: title
         label: Title
