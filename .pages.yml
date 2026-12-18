@@ -9,6 +9,13 @@ media:
     categories: [image]
     rename: safe
     maxsize: 2MB
+  - name: portraits
+    label: Portraits
+    input: images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 2MB
 
 settings:
   content:
@@ -54,17 +61,7 @@ content:
             label: Name
             type: string
             required: true
-          - name: person
-            label: Links to profile
-            type: select
-            description: Pick a profile to link the name to the People page, or leave empty.
-            options:
-              placeholder: No profile
-              values:
-                - { value: "", label: No profile }
-                - { value: david-fleming, label: David H. Fleming }
-                - { value: darren-elliott-smith, label: Darren Elliott-Smith }
-                - { value: river-seager, label: River Seager }
+            description: If this matches the name on a full profile, it links to that profile automatically.
       - name: strand
         label: Section
         type: select
@@ -169,3 +166,57 @@ content:
           - name: text
             label: Comment
             type: text
+
+  - name: people
+    label: People
+    type: file
+    path: mockup/data/people.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: Works by someone with exactly this name link to this profile.
+      - name: id
+        label: Web address name
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Use lower-case letters, numbers and hyphens only, e.g. david-fleming
+        description: "Lower case with hyphens, e.g. **david-fleming** gives screen-wise.co.uk/mockup/people.html#david-fleming. Don't change it once published."
+      - name: listing
+        label: How they appear
+        type: select
+        default: full
+        options:
+          values:
+            - { value: full, label: "Full profile (photo, biography and their works)" }
+            - { value: short, label: "Name only, under “Also at Screen-Wise”" }
+      - name: role
+        label: Role
+        type: string
+        description: "e.g. Senior Lecturer: Film & Media Philosophy · Co-editor in chief"
+      - name: photo
+        label: Photo
+        type: image
+        description: A portrait, ideally taller than it is wide. Without one, their initials are shown.
+        options:
+          media: portraits
+      - name: interests
+        label: Research interests
+        type: string
+        list: true
+      - name: bio
+        label: Biography
+        type: rich-text
+        options:
+          format: html
+      - name: link
+        label: Link (name-only entries)
+        type: string
+        description: Optional. Where the name links to, e.g. a work page such as work.html?id=mark-cousins-40-years

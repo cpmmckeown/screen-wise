@@ -1,0 +1,68 @@
+[
+  {
+    "name": "David H. Fleming",
+    "id": "david-fleming",
+    "listing": "full",
+    "role": "Senior Lecturer: Film & Media Philosophy · Co-editor in chief",
+    "photo": "/images/david-fleming.jpg",
+    "interests": [
+      "Film-Philosophy",
+      "Screen Thought",
+      "AI",
+      "Chinese Screen Cultures",
+      "Animal Studies"
+    ],
+    "bio": "<p>David H. Fleming is a Senior Lecturer/Associate Professor at the University of Stirling. His research straddles theoretical and practical aspects of film philosophy, and gravitates around the intersectionalities of Screens, Thinking, and Worlds—the name of the Edinburgh University Press book series he is co-founding editor of.</p><p>He is the co-author, with William Brown, of <em>Infinite Ontologies of the Chthulustream: Posthumanism and Racial Capital in Contemporary Streaming Media</em> (2025) and <em>The Squid Cinema From Hell</em> (2020). He authored <em>Chinese Urban Shi-nema</em> (2020) with Simon Harrison and is the author of <em>Cinematically Rendering Confucius: Chinese Film Philosophy and the Efficacious Screen-Play</em> (2025) and <em>Unbecoming Cinema</em> (2017).</p><p>His ‘fractalactic’ essay films <em>Waking/Examined-After/Lives</em> (2026), <em>Danse Macabre</em> (2025), and <em>Hiber-nation</em> (2024) are open access via the <em>[in]Transition</em> and <em>Screenworks</em> journals. He recently completed a short-term residency at the FILM AND DEATH project at the University of Lisbon NOVA, and made an essay film there entitled <em>The Screen Spectres of Marx</em> (2026) with the support of the Royal Society of Edinburgh.</p>"
+  },
+  {
+    "name": "Darren Elliott-Smith",
+    "id": "darren-elliott-smith",
+    "listing": "full",
+    "role": "Senior Lecturer: Film, Media & Gender Studies · Co-editor in chief",
+    "photo": "/images/darren-elliott-smith.jpg",
+    "interests": [
+      "Horror Film",
+      "Queer Theory",
+      "Gender Studies",
+      "Sexuality",
+      "Video Essay"
+    ],
+    "bio": "<p>Darren's research to date is centrally focused on representations of queerness, gender, sexuality and psychoanalysis in horror film and television. It does however extend to the role of curation theory in film and visual art programming, the study of cult, trash, experimental film and porn studies, adaptation from page to screen, film and gender/queer theory, and is also put into practice via several academic videographic film projects and video essays.</p><p>His first monograph <em>Queer Horror Film and Television: Masculinity and Sexuality at the Margins</em> is published by Bloomsbury (2016/2023). He has published journal articles for <em>SCOPE: Online Journal of Film and Television</em> and <em>[in]Transition</em>, and has contributed extensively to edited collections for University of Georgia Press, Edinburgh University Press, Palgrave Macmillan, Peter Lang, ECW Press and IB Tauris. With John Edgar Browning he edited <em>New Queer Horror Film and Television</em> (University of Wales Press, 2020).</p>"
+  },
+  {
+    "name": "River Seager",
+    "id": "river-seager",
+    "listing": "full",
+    "role": "Teaching Assistant: School of Communication",
+    "interests": [
+      "Japanese cinema",
+      "Hideaki Anno",
+      "Modernism"
+    ]
+  },
+  {
+    "name": "Conor McKeown",
+    "id": "conor-mckeown",
+    "listing": "short",
+    "role": "Researcher & practitioner · profile coming soon"
+  },
+  {
+    "name": "Sam Wilson Fletcher",
+    "id": "sam-wilson-fletcher",
+    "listing": "short",
+    "role": "Researcher & practitioner · profile coming soon"
+  },
+  {
+    "name": "Mark Cousins",
+    "id": "mark-cousins",
+    "listing": "short",
+    "role": "Alumni & industry friends",
+    "link": "work.html?id=mark-cousins-40-years"
+  },
+  {
+    "name": "Testimonial reels",
+    "id": "testimonial-reels",
+    "listing": "short",
+    "role": "Alumni & industry friends · coming soon"
+  }
+]

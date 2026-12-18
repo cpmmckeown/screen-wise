@@ -1,7 +1,8 @@
-/* Screen-Wise mock-up: shared header/footer, and pages built from data/works.json.
-   data/works.json is edited through Pages CMS (see .pages.yml at the repo root). */
+/* Screen-Wise mock-up: shared header/footer, and pages built from data/works.json and data/people.json.
+   Both are edited through Pages CMS (see .pages.yml at the repo root). */
 (function () {
   var WORKS = [];
+  var PEOPLE = [];
 
   /* ---------- Turning a form entry into what the pages use ---------- */
   function esc(s) {
@@ -58,9 +59,17 @@
   function makersText(w) {
     return w.makers.map(function (m) { return m.name; }).join(", ");
   }
+  // A maker links to a full profile with the same name (or the profile named in "person").
+  function profileFor(m) {
+    var key = m.name.toLowerCase();
+    return PEOPLE.filter(function (p) {
+      return p.listing === "full" && (p.id === m.person || esc(p.name).toLowerCase() === key);
+    })[0];
+  }
   function makersLinked(w) {
     return w.makers.map(function (m) {
-      return m.person ? '<a href="people.html#' + m.person + '">' + m.name + "</a>" : m.name;
+      var p = profileFor(m);
+      return p ? '<a href="people.html#' + p.id + '">' + m.name + "</a>" : m.name;
     }).join(", ");
   }
   function plain(html) {
@@ -122,8 +131,8 @@
     document.querySelectorAll("[data-works]").forEach(function (el) {
       var q = el.dataset.works.split(":"), key = q[0], val = q.slice(1).join(":");
       var list = WORKS.filter(function (w) {
-        if (key === "person") return w.makers.some(function (m) { return m.person === val; });
         if (key === "strand") return w.strand === val;
+        if (key === "person") return w.makers.some(function (m) { var p = profileFor(m); return p && p.id === val; });
         if (key === "level") return (w.level || "").indexOf(val) === 0;
         return false;
       });
@@ -224,10 +233,59 @@
     });
   }
 
+  /* ---------- People page ---------- */
+  function normalisePerson(r) {
+    var name = String(r.name || "").trim();
+    return {
+      id: String(r.id || "").trim() || name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      name: name,
+      listing: r.listing === "short" ? "short" : "full",
+      role: inline(r.role),
+      photo: r.photo ? esc(r.photo) : "",
+      interests: (r.interests || []).filter(Boolean).map(esc),
+      bio: r.bio || "",
+      link: r.link ? esc(r.link) : ""
+    };
+  }
+  function initials(name) {
+    return name.split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).join("").slice(0, 3).toUpperCase();
+  }
+  function renderPeople() {
+    var box = document.getElementById("people");
+    if (!box) return;
+    box.innerHTML = PEOPLE.filter(function (p) { return p.listing === "full"; }).map(function (p) {
+      return '<section class="band" id="' + esc(p.id) + '"><div class="person">' +
+        (p.photo ? '<div class="portrait"><img src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy"></div>'
+                 : '<div class="portrait initials" aria-hidden="true">' + esc(initials(p.name)) + "</div>") +
+        "<div><h2>" + esc(p.name) + "</h2>" +
+        (p.role ? '<p class="role">' + p.role + "</p>" : "") +
+        (p.interests.length ? '<ul class="interests" aria-label="Research interests"><li>' + p.interests.join("</li><li>") + "</li></ul>" : "") +
+        (plain(p.bio).trim() ? '<div class="prose">' + p.bio + "</div>" : '<p class="empty">Biography to come.</p>') +
+        "</div></div>" +
+        '<div class="person-works"><h3>Works</h3><div class="grid" data-works="person:' + esc(p.id) + '"></div></div></section>';
+    }).join("");
+    var short = PEOPLE.filter(function (p) { return p.listing === "short"; });
+    var also = document.getElementById("also");
+    if (also && short.length) {
+      also.hidden = false;
+      also.querySelector(".roster").innerHTML = short.map(function (p) {
+        return "<li>" + (p.link ? '<a href="' + p.link + '">' + esc(p.name) + "</a>" : esc(p.name)) +
+          (p.role ? "<span>" + p.role + "</span>" : "") + "</li>";
+      }).join("");
+    }
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+
+  function getJSON(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
   chrome();
-  fetch("data/works.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
+  Promise.all([getJSON("data/works.json"), getJSON("data/people.json").catch(function () { return []; })])
+    .then(function (both) {
+      var data = both[0];
+      PEOPLE = both[1].map(normalisePerson).filter(function (p) { return p.name; });
+      renderPeople();
       // works.json is oldest-first, so new entries from Pages CMS (added at the end) show first.
       WORKS = data.slice().reverse().map(normalise).filter(function (w) { return w.id && w.title; });
       fillWorkLists();

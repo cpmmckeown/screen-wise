@@ -24,5 +24,9 @@ come from `mockup/data/works.json`, which is edited through Pages CMS:
    new works appear at the top of the site.
 4. **Save** commits straight to `main`; the site updates about a minute later.
 
+**People** works the same way (`mockup/data/people.json`). A maker's name on a work
+links to the full profile with exactly the same name. To add a new type of work
+or student level, edit the dropdown lists under **Configuration** in Pages CMS.
+
 The forms are defined in `.pages.yml`. In text fields, put film titles in
 *asterisks* to make them italic.
