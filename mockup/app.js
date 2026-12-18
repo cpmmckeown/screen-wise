@@ -228,7 +228,8 @@
   fetch("data/works.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      WORKS = data.map(normalise).filter(function (w) { return w.id && w.title; });
+      // works.json is oldest-first, so new entries from Pages CMS (added at the end) show first.
+      WORKS = data.slice().reverse().map(normalise).filter(function (w) { return w.id && w.title; });
       fillWorkLists();
       if (document.body.dataset.page === "home") renderHome();
       if (document.body.dataset.page === "work") renderWork();

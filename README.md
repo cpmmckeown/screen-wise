@@ -19,7 +19,9 @@ come from `mockup/data/works.json`, which is edited through Pages CMS:
 
 1. Go to https://app.pagescms.org and sign in with GitHub.
 2. Open `cpmmckeown/screen-wise` and choose **Works**.
-3. Add, edit or drag to reorder works. The first work is the home page feature.
+3. Add, edit or drag to reorder works. The list runs oldest first: the site shows
+   it in reverse, so the **last** work in the list is the home page feature and
+   new works appear at the top of the site.
 4. **Save** commits straight to `main`; the site updates about a minute later.
 
 The forms are defined in `.pages.yml`. In text fields, put film titles in
