@@ -1,4 +1,4 @@
-/* Screen-Wise mock-up: image-led browsing (Colossal-like), calm reading pages (eLife-like). */
+/* Screen-Wise: image-led browsing (Colossal-like), calm reading pages (eLife-like). */
 
 :root {
   --ink: #111;
@@ -20,10 +20,6 @@ body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(-
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 
-.mock-banner {
-  background: var(--ink); color: #fff; font-size: 0.8rem; text-align: center; padding: 0.45rem 1rem;
-}
-.mock-banner a { color: #fff; }
 
 /* ---------- Masthead ---------- */
 .masthead { border-bottom: 1px solid var(--ink); }

@@ -4,8 +4,8 @@
 media:
   - name: thumbnails
     label: Thumbnails
-    input: mockup/thumbs
-    output: /mockup/thumbs
+    input: thumbs
+    output: /thumbs
     categories: [image]
     rename: safe
     maxsize: 2MB
@@ -25,7 +25,7 @@ content:
   - name: works
     label: Works
     type: file
-    path: mockup/data/works.json
+    path: data/works.json
     list:
       collapsible:
         collapsed: true
@@ -43,7 +43,7 @@ content:
         pattern:
           regex: '^[a-z0-9-]+$'
           message: Use lower-case letters, numbers and hyphens only, e.g. danse-macabre
-        description: "A short name for the page's address, e.g. **danse-macabre** gives screen-wise.co.uk/mockup/work.html?id=danse-macabre. Don't change it once a work is published."
+        description: "A short name for the page's address, e.g. **danse-macabre** gives screen-wise.co.uk/work.html?id=danse-macabre. Don't change it once a work is published."
       - name: shortTitle
         label: Short title (optional)
         type: string
@@ -170,7 +170,7 @@ content:
   - name: people
     label: People
     type: file
-    path: mockup/data/people.json
+    path: data/people.json
     list:
       collapsible:
         collapsed: true
@@ -188,7 +188,7 @@ content:
         pattern:
           regex: '^[a-z0-9-]+$'
           message: Use lower-case letters, numbers and hyphens only, e.g. david-fleming
-        description: "Lower case with hyphens, e.g. **david-fleming** gives screen-wise.co.uk/mockup/people.html#david-fleming. Don't change it once published."
+        description: "Lower case with hyphens, e.g. **david-fleming** gives screen-wise.co.uk/people.html#david-fleming. Don't change it once published."
       - name: listing
         label: How they appear
         type: select

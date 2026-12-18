@@ -1,4 +1,4 @@
-/* Screen-Wise mock-up: shared header/footer, and pages built from data/works.json and data/people.json.
+/* Screen-Wise: shared header/footer, and pages built from data/works.json and data/people.json.
    Both are edited through Pages CMS (see .pages.yml at the repo root). */
 (function () {
   var WORKS = [];
@@ -111,7 +111,7 @@
     if (h) {
       var tagline = document.body.dataset.page === "home"
         ? '<p class="tagline">Thinking through screens, with screens. Scotland’s first open access journal for videographic criticism.</p>' : "";
-      h.innerHTML = '<div class="mock-banner">Design mock-up for discussion. <a href="../">Back to the current site</a></div>' +
+      h.innerHTML =
         '<header class="masthead"><div class="inner"><div><a class="wordmark" href="./" aria-label="Screen-Wise home">Screen<span>-</span>Wise</a>' + tagline + "</div>" +
         '<nav class="mainnav" aria-label="Main"><ul>' + NAV.map(function (n) {
           return '<li><a href="' + n[1] + '"' + (n[2] === here ? ' aria-current="page"' : "") + ">" + n[0] + "</a></li>";
@@ -279,6 +279,10 @@
   function getJSON(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+
+  // Links to sections of the old one-page home (e.g. index.html#events) go to the matching page.
+  var OLD_HOME = { about: "about.html", events: "events.html", issues: "issues.html" };
+  if (document.body.dataset.page === "home" && OLD_HOME[location.hash.slice(1)]) location.replace(OLD_HOME[location.hash.slice(1)]);
 
   chrome();
   Promise.all([getJSON("data/works.json"), getJSON("data/people.json").catch(function () { return []; })])
